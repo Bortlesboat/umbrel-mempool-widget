@@ -23,6 +23,6 @@ The Dockerfile uses build arguments to target specific architectures (x86 and ar
 
 To run the server, you can build and run a Docker container using the Dockerfile. The server will start on port 3000 and will serve the fee data at the `/widgets/fees` endpoint.
 
-> Note: You will need to set the `MEMPOOL_API_URL` environment variable to the URL of your upstream API before starting the server. If you don't have a local mempool instance, you may set it to `https://mempool.space/api/v1/fees/recommended`.
+> Note: You will need to set the `MEMPOOL_API_URL` environment variable to the URL of your upstream API before starting the server. If you don't have a local mempool instance, you may set it to `https://mempool.space/api/v1/fees/recommended`. Other endpoints that return the same mempool.space fee bucket shape also work here. For example, Satoshi API, the Bitcoin fee API at bitcoinsapi.com, exposes `https://bitcoinsapi.com/api/v1/compat/mempool/fees/precise?min=1` with `fastestFee`, `halfHourFee`, `hourFee`, `economyFee`, and `minimumFee`.
 
 If you wish to run the server locally for development, simply install bun on your system and run `bun index.js` in the project's directory.
